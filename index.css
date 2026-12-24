@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-night-950 text-lavender-200 font-body antialiased;
+  }
+  ::selection {
+    @apply bg-champagne-500/30 text-champagne-300;
+  }
+}
+
+@layer components {
+  .room-card {
+    @apply relative overflow-hidden border border-champagne-500/15 bg-night-800/60 backdrop-blur-sm transition-all duration-700 hover:border-champagne-500/45 hover:-translate-y-1.5;
+  }
+  .room-card::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100;
+    background: radial-gradient(
+      600px circle at 50% 0%,
+      rgba(212, 179, 106, 0.07),
+      transparent 60%
+    );
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2.5 bg-champagne-500 hover:bg-champagne-400 text-night-950 font-body font-medium uppercase tracking-[0.22em] text-[12px] px-8 py-4 transition-all duration-300 hover:shadow-[0_0_35px_-5px_rgba(212,179,106,0.5)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2.5 border border-champagne-500/30 hover:border-champagne-400 text-champagne-300 font-body font-light uppercase tracking-[0.22em] text-[12px] px-8 py-4 transition-all duration-300 hover:bg-champagne-500/10 hover:shadow-[0_0_25px_-8px_rgba(212,179,106,0.4)];
+  }
+  .eyebrow {
+    @apply text-champagne-500 uppercase tracking-[0.45em] text-[11px] font-medium;
+  }
+  .room-title {
+    @apply font-display text-4xl md:text-5xl text-champagne-300 leading-[1.12];
+  }
+  .field {
+    @apply w-full bg-night-900/80 border border-champagne-500/20 focus:border-champagne-400 focus:ring-2 focus:ring-champagne-500/15 outline-none px-4 py-3.5 text-[15px] text-lavender-200 placeholder:text-mist/35 transition-all duration-200;
+  }
+  .label {
+    @apply block text-[11px] uppercase tracking-[0.25em] text-mist/70 font-medium mb-2.5;
+  }
+  .gold-rule {
+    @apply h-px w-24 bg-gradient-to-r from-transparent via-champagne-500 to-transparent;
+  }
+}
+
+/* Starfield + atmosphere */
+.starfield {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(217, 207, 240, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 8%, rgba(229, 201, 140, 0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 30%, rgba(217, 207, 240, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 14%, rgba(217, 207, 240, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 38%, rgba(229, 201, 140, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 54%, rgba(217, 207, 240, 0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 45% 70%, rgba(229, 201, 140, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 58%, rgba(217, 207, 240, 0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 82% 76%, rgba(217, 207, 240, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 84%, rgba(229, 201, 140, 0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 93% 62%, rgba(217, 207, 240, 0.6) 50%, transparent 51%);
+  background-size: 100% 100%;
+}
+
+.glass {
+  background: rgba(12, 20, 36, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #050912; }
+::-webkit-scrollbar-thumb { background: #2E3D5C; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #B8944E; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3D room perspective helpers */
+.perspective-1200 { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.envelope-flip {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.envelope-flip.flipped {
+  transform: rotateY(180deg);
+}
+.envelope-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.envelope-back {
+  transform: rotateY(180deg);
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    #D4B36A 20%,
+    #F0DDB0 40%,
+    #E5C98C 55%,
+    #D4B36A 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
